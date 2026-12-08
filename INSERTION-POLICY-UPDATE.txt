@@ -1,0 +1,98 @@
+Withhold changing small records likely computed after acquisition
+
+New logbook/report category:
+  WITHHELD — likely computed after acquisition
+Machine status:
+  withheld_postshot_computed
+Count:
+  withheld_postshot_inline
+
+For each intact donor, the scanner estimates acquisition time from the earliest
+populated external INPUT_n signal's TIME_INSERTED. Names such as INPUT_1 and
+INPUT_01 both qualify. Zero/invalid timestamps and timestamps repeated at the
+same path in multiple donor shots are excluded from the time estimate.
+
+If the small inline value differs before versus after the damaged shot, and
+at least one intact donor wrote it after that donor's acquisition-time proxy,
+the proposed entry stays empty. Donor copying, interpolation, target-data
+inference and LLM/logbook inference cannot fill a withheld entry. Actual
+surviving external target records are never removed by this rule.
+
+The donor timestamp is compared with the SAME DONOR's digitizer timestamp.
+The missing target NCI's original timestamps are not available. Digitizer
+insertion estimates acquisition, not the trigger time; late writes can also
+be measurements/readbacks. The classification is explicitly a heuristic.
+Raw ticks, encoded dates (no timezone assumed), anchor paths, donor shot IDs,
+and time differences are retained in the report, manifest and logbook draft.
+Missing timing evidence is recorded as unavailable, not treated as pre-shot.
+
+INSTALL THE FOCUSED UPDATE
+
+On the Mac:
+  scp "/Users/jas/Documents/ChatGPT/recover lost data/dist/nci-repair-insertion-update.tar.gz" \
+      "/Users/jas/Documents/ChatGPT/recover lost data/dist/nci-repair-insertion-update.tar.gz.sha256" \
+      jas@mfedata01.psfc.mit.edu:/tmp/
+
+On mfedata01:
+  cd /tmp
+  sha256sum -c nci-repair-insertion-update.tar.gz.sha256
+  tar -xzf nci-repair-insertion-update.tar.gz
+  sh /tmp/nci-repair-insertion-update/apply_insertion_policy_update.sh
+
+For a custom installation, pass its root directory as the first argument.
+The updater verifies checksums, runs scanner/batch/progression/timing tests,
+and preserves the prior files in insertion-policy-backup-* under the existing
+installation. It updates only nci_recover.py, batch_recover.py,
+insertion_timing.py and test_insertion_timing.py. It does not replace database
+code, credentials, configuration, node rules, launchers or activation helpers.
+No A100/Ollama/model changes are required. The timing rule is deterministic.
+
+REVIEW A FRESH DRY RUN
+
+Use your normal --dry-run command; the existing LLM options can stay enabled:
+  "$HOME/.local/lib/nci-repair/nci-repair" spectroscopy 1000616005 \
+    --dry-run --config /tmp/nci-repair-a100.json \
+    --model qwen3:32b --node-rules /tmp/node-rules.spectroscopy.json
+
+Use --no-llm instead of --model / --node-rules to review the deterministic
+timing decision without a model request. Logbook reading otherwise follows
+your existing configuration. --snapshot can reuse a prior saved snapshot.
+
+Inspect the printed triplet directory's logbook-entry.txt, report.json,
+inline-review.csv and manifest.json. Search the logbook draft for WITHHELD;
+the report count is counts.withheld_postshot_inline. Individual decisions have
+status/final_status withheld_postshot_computed, applied=false, and
+insertion_timing evidence. donor_acquisition_times records all anchor choices.
+
+The 1000616005 development fixture with intact 004/006 donors withheld
+CHROMEX.CAMAC:TIME_START and :DELTA_TIME. Donor 004 wrote them about 155.6 seconds
+after its first digitizer INPUT write; donor 006 about 175.6 seconds afterward.
+Both proposed NCI entries are empty even though the old saved-axis inference
+could fill them. All 3,835 remaining populated records passed native retrieval,
+including 1,077 arrays and 445 decompressions, with no original input changes.
+
+EXISTING REPAIRS
+
+This update changes new proposals only. Existing published repaired triplets
+and their historical logbook entries are not altered. A normal non-dry-run
+retry may reuse an existing publication or legacy candidate. Use a fresh
+--dry-run to assess the new rule before considering any separately reviewed
+replacement. Existing batch output made with the older policy cannot be
+resumed as if it used this policy; choose a new output directory.
+
+The full bundle also provides --fresh to reconstruct from original files while
+ignoring legacy candidates, and --check-target to verify eligibility without SQL
+or model access. --fresh never deletes repaired files itself. For publication,
+first remove this shot's repaired triplet, .repair.json and .repair-logbook.txt.
+Never remove original archive files. The rerun-spectroscopy-repairs.sh loop
+does this only in /cmod/trees/archives/repaired-shots, checks each original shot
+before deletion, uses the A100 model endpoint/config, and continues after a
+per-shot failure. It saves separate stdout/stderr logs, results.tsv, shot lists,
+and a final summary under ~/.local/state/nci-repair/reruns/run-*. It leaves
+.repair.lock files and unrelated trees alone. Install the
+latest full bundle before using this loop; the focused timing-only updater
+does not install the --fresh command-line option.
+
+Implementation references:
+  https://github.com/MDSplus/mdsplus/blob/alpha/treeshr/TreeSerializeNci.c
+  https://www.mdsplus.org/index.php/Documentation%3AReference%3ATDI_GH

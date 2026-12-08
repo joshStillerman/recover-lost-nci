@@ -1,0 +1,59 @@
+Compact cited shot/run context update
+
+This small update applies to an existing nci-repair installation on mfedata01.
+No A100/Ollama installation change is needed. Your existing configuration,
+node rules and result directories are preserved.
+
+On the Mac:
+  scp "/Users/jas/Documents/ChatGPT/recover lost data/dist/nci-repair-prompt-update.tar.gz" jas@mfedata01.psfc.mit.edu:/tmp/
+
+On mfedata01:
+  cd /tmp
+  tar -xzf nci-repair-prompt-update.tar.gz
+  sh /tmp/nci-repair-prompt-update/apply_prompt_update.sh
+
+The updater verifies its bundled checksums and runs controlled prompt tests
+without SQL or model access. It backs up existing files to a private
+prompt-backup-* directory under ~/.local/lib/nci-repair, then replaces only
+app/logbook_model.py, app/test_logbook_model.py and app/inspect_prompt.py.
+For a custom installation, pass its root as the script's first argument.
+
+With the existing A100 service and SSH forward to local port 11435 running:
+  curl -fsS http://127.0.0.1:11435/api/tags
+  time "$HOME/.local/lib/nci-repair/nci-repair" spectroscopy 1000616005 \
+    --dry-run \
+    --config /tmp/nci-repair-a100.json \
+    --model qwen3:32b \
+    --node-rules /tmp/node-rules.spectroscopy.json
+
+Inspect the latest completed compact-prompt dry run:
+  "$HOME/.local/lib/nci-repair/venv/bin/python" \
+    "$HOME/.local/lib/nci-repair/app/inspect_prompt.py" \
+    --latest --tree spectroscopy --shot 1000616005
+
+The inspector reports prompt size, actual model token counts and timings when
+supplied by Ollama, selected/omitted source IDs, claims, rejections and applied
+assignments. It also prints paths to the exact model input and full sources.
+
+Policy: compact-cited-shot-context-v2 / cited-observed-settings-v2.
+Every target-shot note remains complete. Selected donor notes, relevant DAQ
+blocks, selected-shot summary sections and diagnostic run notes retain exact
+text, DBKEY/GUID citations and original character offsets. Unrelated run-wide
+topics and review-only node mappings are omitted from the model request.
+Complete source notes remain in logbook-context.json. Selection decisions and
+exact supplied text are recorded in logbook-model-review.json. The JSON schema
+is supplied once through the API. Larger evidence is batched with overlapping
+source excerpts and joint conflict checks. Quotes must occur in the actual
+request's source excerpts and pass the existing target-shot, plan, alias,
+unit, range and datatype checks before qualifying.
+
+On the cached 005 example, evidence was reduced from 78,365 to 34,293
+characters (56%). This is a character comparison, not a GPU timing claim.
+The local native test used a controlled empty model response: all 3,837
+records validated, 445 compressed arrays expanded, and the proposed NCI was
+byte-identical to the prior proposal. Actual A100 timing/extraction must be
+measured by the new dry run.
+
+Dry-run writes only a private /tmp proposal and draft logbook entry. It does
+not alter the archive or insert into the logbook. Existing refusals for
+intact targets, missing tree/datafile and failed validation remain in effect.

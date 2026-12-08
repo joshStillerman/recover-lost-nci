@@ -1,0 +1,1475 @@
+{
+  "\\TOP.CHROMEX.SETTINGS:LAMBDA_CTR": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.CHROMEX.SETTINGS:LAMBDA_CTR",
+      "\\SPECTROSCOPY::TOP.CHROMEX.SETTINGS:LAMBDA_CTR",
+      "CHROMEX central wavelength",
+      "CHROMEX centre wavelength",
+      "CHROMEX center wavelength",
+      "CHROMEX wavelength setting",
+      "CHROMEX lambda_ctr"
+    ],
+    "storage_unit": "nm",
+    "units": {
+      "nm": 1,
+      "nanometers": 1,
+      "nanometres": 1,
+      "Angstrom": 0.1,
+      "angstrom": 0.1,
+      "angstroms": 0.1,
+      "Angstroms": 0.1,
+      "Å": 0.1,
+      "um": 1000,
+      "µm": 1000,
+      "microns": 1000,
+      "μm": 1000
+    },
+    "minimum": 1e-06,
+    "maximum": 1000000.0,
+    "description": "Configured spectrograph central wavelength; not an emission-line identity or a calibration-array sample. Bounds are broad numerical screening limits, not manufacturer specifications.",
+    "evidence": "chromex-readme"
+  },
+  "\\TOP.CHROMEX.SETTINGS:GRATING": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.CHROMEX.SETTINGS:GRATING",
+      "\\SPECTROSCOPY::TOP.CHROMEX.SETTINGS:GRATING",
+      "CHROMEX grating",
+      "CHROMEX groove density",
+      "CHROMEX grating density"
+    ],
+    "storage_unit": "grooves/mm",
+    "units": {
+      "grooves/mm": 1,
+      "grooves per mm": 1,
+      "lines/mm": 1,
+      "lines per mm": 1
+    },
+    "minimum": 1,
+    "maximum": 100000,
+    "description": "Grating groove density, not a grating selector/index. Bounds are broad screening limits.",
+    "evidence": "chromex-readme"
+  },
+  "\\TOP.CHROMEX.CAMAC:TIME_START": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.CHROMEX.CAMAC:TIME_START",
+      "\\SPECTROSCOPY::TOP.CHROMEX.CAMAC:TIME_START",
+      "CHROMEX start time",
+      "CHROMEX frame start time",
+      "CHROMEX time_start"
+    ],
+    "storage_unit": "s",
+    "units": {
+      "s": 1,
+      "sec": 1,
+      "seconds": 1,
+      "ms": 0.001,
+      "milliseconds": 0.001,
+      "us": 1e-06,
+      "µs": 1e-06,
+      "microseconds": 1e-06,
+      "secs": 1,
+      "msec": 0.001,
+      "usec": 1e-06,
+      "microsec": 1e-06,
+      "μs": 1e-06
+    },
+    "minimum": -1000,
+    "maximum": 1000,
+    "description": "Timing measured from digitized controller signals; require a reported measurement, not a requested timing setting. Surviving target time-axis inference has priority. Broad screening limits.",
+    "evidence": "chromex-readme"
+  },
+  "\\TOP.CHROMEX.CAMAC:DELTA_TIME": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.CHROMEX.CAMAC:DELTA_TIME",
+      "\\SPECTROSCOPY::TOP.CHROMEX.CAMAC:DELTA_TIME",
+      "CHROMEX frame spacing",
+      "CHROMEX frame interval",
+      "CHROMEX interframe time",
+      "CHROMEX delta_time"
+    ],
+    "storage_unit": "s",
+    "units": {
+      "s": 1,
+      "sec": 1,
+      "seconds": 1,
+      "ms": 0.001,
+      "milliseconds": 0.001,
+      "us": 1e-06,
+      "µs": 1e-06,
+      "microseconds": 1e-06,
+      "secs": 1,
+      "msec": 0.001,
+      "usec": 1e-06,
+      "microsec": 1e-06,
+      "μs": 1e-06
+    },
+    "minimum": 1e-12,
+    "maximum": 1000,
+    "description": "Timing measured from digitized controller signals; require a reported measurement, not a requested timing setting. Surviving target time-axis inference has priority. Broad screening limits.",
+    "evidence": "chromex-readme"
+  },
+  "\\TOP.X_RAY_PHA:DIG_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.X_RAY_PHA:DIG_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.X_RAY_PHA:DIG_CLOCK:FREQUENCY",
+      "X_RAY_PHA DIG_CLOCK frequency",
+      "X_RAY_PHA DIG_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.BOLOMETER.CAMAC:DIG_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.BOLOMETER.CAMAC:DIG_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.BOLOMETER.CAMAC:DIG_CLOCK:FREQUENCY",
+      "BOLOMETER CAMAC DIG_CLOCK frequency",
+      "BOLOMETER CAMAC DIG_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.X_RAY_PHA:L8501_CLOCK:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.X_RAY_PHA:L8501_CLOCK:FREQ1",
+      "\\SPECTROSCOPY::TOP.X_RAY_PHA:L8501_CLOCK:FREQ1",
+      "X_RAY_PHA L8501_CLOCK FREQ1",
+      "X_RAY_PHA L8501_CLOCK frequency 1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.X_RAY_PHA:L8501_CLOCK:FREQ2": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.X_RAY_PHA:L8501_CLOCK:FREQ2",
+      "\\SPECTROSCOPY::TOP.X_RAY_PHA:L8501_CLOCK:FREQ2",
+      "X_RAY_PHA L8501_CLOCK FREQ2",
+      "X_RAY_PHA L8501_CLOCK frequency 2"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 2. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.X_RAY_PHA:L8501_CLOCK:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.X_RAY_PHA:L8501_CLOCK:FREQ3",
+      "\\SPECTROSCOPY::TOP.X_RAY_PHA:L8501_CLOCK:FREQ3",
+      "X_RAY_PHA L8501_CLOCK FREQ3",
+      "X_RAY_PHA L8501_CLOCK frequency 3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.Z_METER:DIG_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.Z_METER:DIG_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.Z_METER:DIG_CLOCK:FREQUENCY",
+      "Z_METER DIG_CLOCK frequency",
+      "Z_METER DIG_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.LPI.HARDWARE.TRACKER:L8501:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.HARDWARE.TRACKER:L8501:FREQ1",
+      "\\SPECTROSCOPY::TOP.LPI.HARDWARE.TRACKER:L8501:FREQ1",
+      "LPI HARDWARE TRACKER L8501 FREQ1",
+      "LPI HARDWARE TRACKER L8501 frequency 1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.LPI.HARDWARE.TRACKER:L8501:FREQ2": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.HARDWARE.TRACKER:L8501:FREQ2",
+      "\\SPECTROSCOPY::TOP.LPI.HARDWARE.TRACKER:L8501:FREQ2",
+      "LPI HARDWARE TRACKER L8501 FREQ2",
+      "LPI HARDWARE TRACKER L8501 frequency 2"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 2. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.LPI.HARDWARE.TRACKER:L8501:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.HARDWARE.TRACKER:L8501:FREQ3",
+      "\\SPECTROSCOPY::TOP.LPI.HARDWARE.TRACKER:L8501:FREQ3",
+      "LPI HARDWARE TRACKER L8501 FREQ3",
+      "LPI HARDWARE TRACKER L8501 frequency 3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.IMPURITIES.RETICONS:RET_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.IMPURITIES.RETICONS:RET_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.IMPURITIES.RETICONS:RET_CLOCK:FREQUENCY",
+      "IMPURITIES RETICONS RET_CLOCK frequency",
+      "IMPURITIES RETICONS RET_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.H0.C_TOP_ARRAY:C_DIG_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.H0.C_TOP_ARRAY:C_DIG_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.H0.C_TOP_ARRAY:C_DIG_CLOCK:FREQUENCY",
+      "H0 C_TOP_ARRAY C_DIG_CLOCK frequency",
+      "H0 C_TOP_ARRAY C_DIG_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.LPI.HARDWARE:PEL_L8501:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.HARDWARE:PEL_L8501:FREQ1",
+      "\\SPECTROSCOPY::TOP.LPI.HARDWARE:PEL_L8501:FREQ1",
+      "LPI HARDWARE PEL_L8501 FREQ1",
+      "LPI HARDWARE PEL_L8501 frequency 1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.LPI.HARDWARE:PEL_L8501:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.HARDWARE:PEL_L8501:FREQ3",
+      "\\SPECTROSCOPY::TOP.LPI.HARDWARE:PEL_L8501:FREQ3",
+      "LPI HARDWARE PEL_L8501 FREQ3",
+      "LPI HARDWARE PEL_L8501 frequency 3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.H0.RETICONS:RET_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.H0.RETICONS:RET_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.H0.RETICONS:RET_CLOCK:FREQUENCY",
+      "H0 RETICONS RET_CLOCK frequency",
+      "H0 RETICONS RET_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.HIREX.CAMAC:CLOCK:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:CLOCK:FREQ1",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:CLOCK:FREQ1",
+      "HIREX CAMAC CLOCK FREQ1",
+      "HIREX CAMAC CLOCK frequency 1",
+      "HIREX clock FREQ1",
+      "HIREX clock frequency 1",
+      "HIREX clock F1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HIREX.CAMAC:CLOCK:FREQ2": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:CLOCK:FREQ2",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:CLOCK:FREQ2",
+      "HIREX CAMAC CLOCK FREQ2",
+      "HIREX CAMAC CLOCK frequency 2",
+      "HIREX clock FREQ2",
+      "HIREX clock frequency 2",
+      "HIREX clock F2"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 2. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HIREX.CAMAC:CLOCK:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:CLOCK:FREQ3",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:CLOCK:FREQ3",
+      "HIREX CAMAC CLOCK FREQ3",
+      "HIREX CAMAC CLOCK frequency 3",
+      "HIREX clock FREQ3",
+      "HIREX clock frequency 3",
+      "HIREX clock F3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.VUV:MOLY_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.VUV:MOLY_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.VUV:MOLY_CLOCK:FREQUENCY",
+      "VUV MOLY_CLOCK frequency",
+      "VUV MOLY_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.LPI.TESTING:L8501:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.TESTING:L8501:FREQ1",
+      "\\SPECTROSCOPY::TOP.LPI.TESTING:L8501:FREQ1",
+      "LPI TESTING L8501 FREQ1",
+      "LPI TESTING L8501 frequency 1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.LPI.TESTING:L8501:FREQ2": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.TESTING:L8501:FREQ2",
+      "\\SPECTROSCOPY::TOP.LPI.TESTING:L8501:FREQ2",
+      "LPI TESTING L8501 FREQ2",
+      "LPI TESTING L8501 frequency 2"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 2. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.LPI.TESTING:L8501:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.TESTING:L8501:FREQ3",
+      "\\SPECTROSCOPY::TOP.LPI.TESTING:L8501:FREQ3",
+      "LPI TESTING L8501 FREQ3",
+      "LPI TESTING L8501 frequency 3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HIREXJR.CAMAC:CLOCK:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREXJR.CAMAC:CLOCK:FREQ1",
+      "\\SPECTROSCOPY::TOP.HIREXJR.CAMAC:CLOCK:FREQ1",
+      "HIREXJR CAMAC CLOCK FREQ1",
+      "HIREXJR CAMAC CLOCK frequency 1",
+      "HIREXJR clock FREQ1",
+      "HIREXJR clock frequency 1",
+      "HIREXJR clock F1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HIREXJR.CAMAC:CLOCK:FREQ2": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREXJR.CAMAC:CLOCK:FREQ2",
+      "\\SPECTROSCOPY::TOP.HIREXJR.CAMAC:CLOCK:FREQ2",
+      "HIREXJR CAMAC CLOCK FREQ2",
+      "HIREXJR CAMAC CLOCK frequency 2",
+      "HIREXJR clock FREQ2",
+      "HIREXJR clock frequency 2",
+      "HIREXJR clock F2"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 2. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HIREXJR.CAMAC:CLOCK:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREXJR.CAMAC:CLOCK:FREQ3",
+      "\\SPECTROSCOPY::TOP.HIREXJR.CAMAC:CLOCK:FREQ3",
+      "HIREXJR CAMAC CLOCK FREQ3",
+      "HIREXJR CAMAC CLOCK frequency 3",
+      "HIREXJR clock FREQ3",
+      "HIREXJR clock frequency 3",
+      "HIREXJR clock F3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.BOLOMETER.CAMAC:AXUV_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.BOLOMETER.CAMAC:AXUV_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.BOLOMETER.CAMAC:AXUV_CLOCK:FREQUENCY",
+      "BOLOMETER CAMAC AXUV_CLOCK frequency",
+      "BOLOMETER CAMAC AXUV_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.JHU_DIV_PER:JHU_DIV_CLK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.JHU_DIV_PER:JHU_DIV_CLK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.JHU_DIV_PER:JHU_DIV_CLK:FREQUENCY",
+      "JHU_DIV_PER JHU_DIV_CLK frequency",
+      "JHU_DIV_PER JHU_DIV_CLK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.LPI.HARDWARE:ZEEMAN_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.LPI.HARDWARE:ZEEMAN_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.LPI.HARDWARE:ZEEMAN_CLOCK:FREQUENCY",
+      "LPI HARDWARE ZEEMAN_CLOCK frequency",
+      "LPI HARDWARE ZEEMAN_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ1",
+      "\\SPECTROSCOPY::TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ1",
+      "HALPH_DALPH HARDWARE HA_DA_CLK1 FREQ1",
+      "HALPH_DALPH HARDWARE HA_DA_CLK1 frequency 1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ2": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ2",
+      "\\SPECTROSCOPY::TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ2",
+      "HALPH_DALPH HARDWARE HA_DA_CLK1 FREQ2",
+      "HALPH_DALPH HARDWARE HA_DA_CLK1 frequency 2"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 2. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ3",
+      "\\SPECTROSCOPY::TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK1:FREQ3",
+      "HALPH_DALPH HARDWARE HA_DA_CLK1 FREQ3",
+      "HALPH_DALPH HARDWARE HA_DA_CLK1 frequency 3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ1": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ1",
+      "\\SPECTROSCOPY::TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ1",
+      "HALPH_DALPH HARDWARE HA_DA_CLK2 FREQ1",
+      "HALPH_DALPH HARDWARE HA_DA_CLK2 frequency 1"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 1. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ2": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ2",
+      "\\SPECTROSCOPY::TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ2",
+      "HALPH_DALPH HARDWARE HA_DA_CLK2 FREQ2",
+      "HALPH_DALPH HARDWARE HA_DA_CLK2 frequency 2"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 2. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ3": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ3",
+      "\\SPECTROSCOPY::TOP.HALPH_DALPH.HARDWARE:HA_DA_CLK2:FREQ3",
+      "HALPH_DALPH HARDWARE HA_DA_CLK2 FREQ3",
+      "HALPH_DALPH HARDWARE HA_DA_CLK2 frequency 3"
+    ],
+    "storage_unit": "kHz",
+    "units": {
+      "Hz": 0.001,
+      "hz": 0.001,
+      "kHz": 1,
+      "KHz": 1,
+      "khz": 1,
+      "MHz": 1000,
+      "hertz": 0.001,
+      "kilohertz": 1.0,
+      "megahertz": 1000.0,
+      "Mhz": 1000.0,
+      "MHZ": 1000.0
+    },
+    "minimum": 0.019999999,
+    "maximum": 20000.001,
+    "description": "L8501 configured clock segment 3. Stored in kHz: 20 Hz -> 0.02; 1 MHz -> 1000. Do not substitute RF carrier frequency or another clock segment. Hardware-supported values are listed in the evidence companion.",
+    "evidence": "mdsplus-l8501"
+  },
+  "\\TOP.UVIS.EDGE_FLUCT.HARDWARE:FLUCT_CLOCK:FREQUENCY": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.UVIS.EDGE_FLUCT.HARDWARE:FLUCT_CLOCK:FREQUENCY",
+      "\\SPECTROSCOPY::TOP.UVIS.EDGE_FLUCT.HARDWARE:FLUCT_CLOCK:FREQUENCY",
+      "UVIS EDGE_FLUCT HARDWARE FLUCT_CLOCK frequency",
+      "UVIS EDGE_FLUCT HARDWARE FLUCT_CLOCK clock frequency"
+    ],
+    "storage_unit": "Hz",
+    "units": {
+      "Hz": 1,
+      "hz": 1,
+      "kHz": 1000,
+      "KHz": 1000,
+      "khz": 1000,
+      "MHz": 1000000.0,
+      "hertz": 1,
+      "kilohertz": 1000,
+      "megahertz": 1000000.0,
+      "Mhz": 1000000.0,
+      "MHZ": 1000000.0
+    },
+    "minimum": 1e-09,
+    "maximum": 1000000000.0,
+    "description": "Configured frequency of this particular MIT_CLOCK device, stored in Hz. Do not use a different instrument clock or RF carrier. Broad numerical screening bounds, not hardware specifications.",
+    "evidence": "mdsplus-mit-clock"
+  },
+  "\\TOP.HIREX:NUM_SPECTRA": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREX:NUM_SPECTRA",
+      "\\SPECTROSCOPY::TOP.HIREX:NUM_SPECTRA",
+      "HIREX number of spectra",
+      "HIREX spectrum count",
+      "HIREX num_spectra"
+    ],
+    "storage_unit": "spectra",
+    "units": {
+      "spectra": 1,
+      "frames": 1
+    },
+    "minimum": 1,
+    "maximum": 65536,
+    "description": "Requested spectrum count for this instrument; integer scalar. Do not use photon/event counts, ADC channel counts, number of fitted lines, or analysis array size. Broad count screening bounds.",
+    "evidence": "l4202-count-reference"
+  },
+  "\\TOP.HIREXJR:NUM_SPECTRA": {
+    "kind": "setpoint",
+    "aliases": [
+      "\\TOP.HIREXJR:NUM_SPECTRA",
+      "\\SPECTROSCOPY::TOP.HIREXJR:NUM_SPECTRA",
+      "HIREXJR number of spectra",
+      "HIREXJR spectrum count",
+      "HIREXJR num_spectra"
+    ],
+    "storage_unit": "spectra",
+    "units": {
+      "spectra": 1,
+      "frames": 1
+    },
+    "minimum": 1,
+    "maximum": 65536,
+    "description": "Requested spectrum count for this instrument; integer scalar. Do not use photon/event counts, ADC channel counts, number of fitted lines, or analysis array size. Broad count screening bounds.",
+    "evidence": "l4202-count-reference"
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_1:WAVELENGTH": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_1:WAVELENGTH",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_1:WAVELENGTH",
+      "HIREX_1 wavelength",
+      "HIREX 1 wavelength",
+      "HIREX channel 1 wavelength"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_1:POSITION": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_1:POSITION",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_1:POSITION",
+      "HIREX_1 position",
+      "HIREX 1 position",
+      "HIREX channel 1 position"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_1:HIGH_VOLTAGE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_1:HIGH_VOLTAGE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_1:HIGH_VOLTAGE",
+      "HIREX_1 high voltage",
+      "HIREX 1 high voltage",
+      "HIREX channel 1 high voltage"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_1:PRESSURE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_1:PRESSURE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_1:PRESSURE",
+      "HIREX_1 pressure",
+      "HIREX 1 pressure",
+      "HIREX channel 1 pressure"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_2:WAVELENGTH": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_2:WAVELENGTH",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_2:WAVELENGTH",
+      "HIREX_2 wavelength",
+      "HIREX 2 wavelength",
+      "HIREX channel 2 wavelength"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_2:POSITION": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_2:POSITION",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_2:POSITION",
+      "HIREX_2 position",
+      "HIREX 2 position",
+      "HIREX channel 2 position"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_2:HIGH_VOLTAGE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_2:HIGH_VOLTAGE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_2:HIGH_VOLTAGE",
+      "HIREX_2 high voltage",
+      "HIREX 2 high voltage",
+      "HIREX channel 2 high voltage"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_2:PRESSURE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_2:PRESSURE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_2:PRESSURE",
+      "HIREX_2 pressure",
+      "HIREX 2 pressure",
+      "HIREX channel 2 pressure"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_3:WAVELENGTH": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_3:WAVELENGTH",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_3:WAVELENGTH",
+      "HIREX_3 wavelength",
+      "HIREX 3 wavelength",
+      "HIREX channel 3 wavelength"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_3:POSITION": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_3:POSITION",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_3:POSITION",
+      "HIREX_3 position",
+      "HIREX 3 position",
+      "HIREX channel 3 position"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_3:HIGH_VOLTAGE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_3:HIGH_VOLTAGE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_3:HIGH_VOLTAGE",
+      "HIREX_3 high voltage",
+      "HIREX 3 high voltage",
+      "HIREX channel 3 high voltage"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_3:PRESSURE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_3:PRESSURE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_3:PRESSURE",
+      "HIREX_3 pressure",
+      "HIREX 3 pressure",
+      "HIREX channel 3 pressure"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_4:WAVELENGTH": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_4:WAVELENGTH",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_4:WAVELENGTH",
+      "HIREX_4 wavelength",
+      "HIREX 4 wavelength",
+      "HIREX channel 4 wavelength"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_4:POSITION": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_4:POSITION",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_4:POSITION",
+      "HIREX_4 position",
+      "HIREX 4 position",
+      "HIREX channel 4 position"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_4:HIGH_VOLTAGE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_4:HIGH_VOLTAGE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_4:HIGH_VOLTAGE",
+      "HIREX_4 high voltage",
+      "HIREX 4 high voltage",
+      "HIREX channel 4 high voltage"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_4:PRESSURE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_4:PRESSURE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_4:PRESSURE",
+      "HIREX_4 pressure",
+      "HIREX 4 pressure",
+      "HIREX channel 4 pressure"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_5:WAVELENGTH": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_5:WAVELENGTH",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_5:WAVELENGTH",
+      "HIREX_5 wavelength",
+      "HIREX 5 wavelength",
+      "HIREX channel 5 wavelength"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_5:POSITION": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_5:POSITION",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_5:POSITION",
+      "HIREX_5 position",
+      "HIREX 5 position",
+      "HIREX channel 5 position"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_5:HIGH_VOLTAGE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_5:HIGH_VOLTAGE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_5:HIGH_VOLTAGE",
+      "HIREX_5 high voltage",
+      "HIREX 5 high voltage",
+      "HIREX channel 5 high voltage"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:HIREX_5:PRESSURE": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:HIREX_5:PRESSURE",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:HIREX_5:PRESSURE",
+      "HIREX_5 pressure",
+      "HIREX 5 pressure",
+      "HIREX channel 5 pressure"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Scalar is written by site HIREX_RDADC. Its physical units/conversion are not established by the supplied bare descriptor. Empty units map deliberately forbids every automatic replacement, including apparently plausible numbers. Collect cited observations only; do not infer units from magnitude.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX.CAMAC:GAS_FLOW": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX.CAMAC:GAS_FLOW",
+      "\\SPECTROSCOPY::TOP.HIREX.CAMAC:GAS_FLOW",
+      "HIREX gas flow",
+      "HIREX gas-flow readback"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Gas-flow readback conversion from HIREX_RDADC has not been established. Empty units map forbids automatic replacement.",
+    "evidence": "hirex-rdadc-unavailable",
+    "review_only": true
+  },
+  "\\TOP.HIREX:DURATION": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREX:DURATION",
+      "\\SPECTROSCOPY::TOP.HIREX:DURATION",
+      "HIREX duration"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Meaning/unit of this site duration field is not established; do not equate it to exposure, acquisition time or timeout. Empty units map forbids replacement.",
+    "evidence": "site-duration-unverified",
+    "review_only": true
+  },
+  "\\TOP.HIREXJR:DURATION": {
+    "kind": "readback",
+    "aliases": [
+      "\\TOP.HIREXJR:DURATION",
+      "\\SPECTROSCOPY::TOP.HIREXJR:DURATION",
+      "HIREXJR duration"
+    ],
+    "storage_unit": "UNVERIFIED",
+    "units": {},
+    "minimum": -1e+30,
+    "maximum": 1e+30,
+    "description": "REVIEW ONLY. Meaning/unit of this site duration field is not established; do not equate it to exposure, acquisition time or timeout. Empty units map forbids replacement.",
+    "evidence": "site-duration-unverified",
+    "review_only": true
+  }
+}

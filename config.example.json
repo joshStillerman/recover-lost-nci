@@ -1,0 +1,21 @@
+{
+  "source": "/path/to/archive",
+  "repair_directory": "/cmod/trees/archives/repaired-shots",
+  "lib": "/usr/local/mdsplus/lib",
+  "filename_search_limit": 1000,
+  "max_shot_distance": null,
+  "validation_timeout": 600,
+  "shot_run_divisor": 1000,
+  "history_root": "~/.local/state/nci-repair",
+  "logbook": {
+    "server": "red.psfc.mit.edu",
+    "port": 1433,
+    "user": "jas",
+    "driver": null,
+    "password_file": "~/.logbookpw",
+    "credentials_file": "~/.config/nci-repair/logbook-credentials.json"
+  },
+  "model": null,
+  "model_endpoint": "http://127.0.0.1:11434",
+  "node_rules": null
+}

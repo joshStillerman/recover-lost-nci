@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "scope": "Spectroscopy scalar inline candidates with verified meanings or explicit review-only status",
+  "reference_shot": 1000616004,
+  "rule_file": "node-rules.spectroscopy.json",
+  "rule_sha256": "acdbba5269227244b0794522f82faa6d19f3eb6735702daf719b4458dd0d4b15",
+  "rule_count": 63,
+  "automatic_eligible": 40,
+  "review_only": 23,
+  "broad_bounds_caveat": "Bounds labelled broad are operational screening choices, not recovered values or manufacturer operating specifications.",
+  "evidence": {
+    "chromex-readme": {
+      "source": "spectroscopy shot 1000616004, \\TOP.CHROMEX:AA_READ_ME",
+      "support": "lambda_ctr: wavelength [nm]; grating: grooves/mm; time_start and delta_time: seconds determined from digitized controller signals."
+    },
+    "mdsplus-l8501": {
+      "source": "MDSplus mitdevices/l8501.c and mitdevices/L8501.uil",
+      "support": "dt = 1e-3/frequency seconds. UI maps 20 Hz -> 0.02 and 1 MHz -> 1000.",
+      "allowed_values_kHz": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        200,
+        500,
+        1000,
+        2000,
+        5000,
+        10000,
+        20000
+      ],
+      "caveat": "The installed v1 client enforces conversions and min/max, not discrete enum membership; these are recorded as hardware context.",
+      "additional_shot_evidence": "Original 004 HIREX CLOCK_OUT descriptor has units seconds and step 0.001/FREQ2, independently confirming kHz storage in this historical shot."
+    },
+    "mdsplus-mit-clock": {
+      "source": "MDSplus mitdevices/mit_clock.c and mitdevices/mit_clock.gen",
+      "support": "max_period = 1 / frequency[0]; output is a time axis in seconds, establishing Hz storage."
+    },
+    "l4202-count-reference": {
+      "source": "L4202 NUM_SPECTRA inline NID points to HIREX/HIREXJR NUM_SPECTRA; mitdevices/l4202.c",
+      "support": "Device uses num_spectra as burst count and array dimension, rather than a time or intensity."
+    },
+    "hirex-rdadc-unavailable": {
+      "source": "spectroscopy shot 1000616004, \\TOP.HIREX.CAMAC:POS_WVLEN:COMMANDS",
+      "support": "Runs CMOD$MODELS:[SPECTROSCOPY.IDL]HIREX_RDADC. The routine source is not in supplied data or available checkout; units intentionally unverified."
+    },
+    "site-duration-unverified": {
+      "source": "HIREX/HIREXJR DURATION bare integer scalar",
+      "support": "No unit-bearing descriptor or verified site source is available."
+    }
+  },
+  "source_hashes": {
+    "/tmp/spectroscopy/spectroscopy_1000616004.tree": "315c93c06b9f9ac6c1d04ff8ad54a84a4207aa6782d55413b4be163208dd3ef2",
+    "/tmp/spectroscopy/spectroscopy_1000616004.datafile": "0be7d141879852331f99b293da2cd0fa736659c8cd36987a8757ccc7a51c0c12",
+    "/tmp/spectroscopy/spectroscopy_1000616004.characteristics": "527ae8ece60eda52bd4b64b9a0211c8313e8c7205017a077ece38ae87f976946",
+    "/Users/jas/mdsplus/mitdevices/l8501.c": "45cb5f04a9c06e146f76e05bb1359fae9482e40d8c1cdd81816b4b8fb07f1960",
+    "/Users/jas/mdsplus/mitdevices/L8501.uil": "b519bd0b6e91816a7ca071f62a09b2898f544006dc9437a518e3c28912d87a74",
+    "/Users/jas/mdsplus/mitdevices/mit_clock.c": "e58879f5ecbc4961e2fa247d90f2f077405985d11e0cff03d5999abbfa5065b5",
+    "/Users/jas/mdsplus/mitdevices/mit_clock.gen": "18fd539df1668cc905a842bff47400f988798ff378b7944d3f8a0f019fb46e86",
+    "/Users/jas/mdsplus/mitdevices/l4202.c": "85eca730bb11d74752613446626ad6042805af8e57f23e978708cb60d2c542cb",
+    "/Users/jas/mdsplus/mitdevices/l4202.gen": "6fbaafec6d44d74fcef8b715c91934bedd81bfc0c3a7e58a8e5520143d5804a6"
+  }
+}

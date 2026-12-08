@@ -1,0 +1,95 @@
+Global repaired-shot shell commands (Bash and Zsh)
+
+Users will type:
+  activate-repaired-shots spectroscopy
+  deactivate-repaired-shots spectroscopy
+
+No tree selects default_tree_path:
+  activate-repaired-shots
+  deactivate-repaired-shots
+
+These are shell functions, so they change the CURRENT shell without users
+typing source. Loading the functions does not activate anything. The repaired
+triplets remain in /cmod/trees/archives/repaired-shots; no files are copied,
+no archive is changed, and no SQL/LLM/credential access is needed.
+
+INSTALLATION
+
+1. Copy nci-repair-shell-functions.tar.gz and its .sha256 file to /tmp on
+   mfedata01 and extract them:
+
+     cd /tmp
+     sha256sum -c nci-repair-shell-functions.tar.gz.sha256
+     tar -xzf nci-repair-shell-functions.tar.gz
+
+2. As the account that maintains the shared /usr/local/cmod tree:
+
+     sh /tmp/nci-repair-shell-functions/install-shared-access.sh /usr/local/cmod
+
+   This installs the entrypoint, functions file and access-only helpers.
+   It performs no /etc, archive, repair-data, logbook or model operations.
+
+3. On EACH HOST where automatic availability is needed, install its local
+   system startup hooks (root is needed only for this step):
+
+     sudo sh /tmp/nci-repair-shell-functions/install-global-shell-functions.sh \
+       /usr/local/cmod --hooks-only
+
+   Copy/extract the small tarball on each host for this command. If /usr/local/cmod
+   is shared, step 2 is needed only once; each machine still needs step 3.
+   The root step verifies the shared files but does not rewrite them.
+
+4. Open a new SSH login or terminal. To load the functions immediately in the
+   CURRENT Bash/Zsh shell, source this file ONCE:
+
+     source /etc/profile.d/nci-repaired-shots.sh
+     type activate-repaired-shots
+     type deactivate-repaired-shots
+
+   Subsequent activation/deactivation calls never need a source prefix.
+   Individual users' startup files are not edited.
+
+The root installer backs up changed system files under
+/etc/nci-repair-shell-backups/<timestamp-id>/ and prints the exact path.
+It adds one managed block to /etc/profile and the existing system Bash rc
+file(s), and to /etc/zsh/zshrc or /etc/zshrc as appropriate. The functions
+themselves are copied into the root-owned /etc/profile.d/nci-repaired-shots.sh;
+startup does not execute shared-tree code. Re-running is idempotent.
+
+Preview without making any changes:
+  sh /tmp/nci-repair-shell-functions/install-global-shell-functions.sh \
+    /usr/local/cmod --hooks-only --dry-run
+
+For isolated tests only, --etc-dir DIR selects a test system-config directory.
+The installers were tested there; no development-machine /etc files were edited.
+
+ACCESS MODES
+
+Local:
+  activate-repaired-shots spectroscopy
+  deactivate-repaired-shots spectroscopy
+
+Distributed host:: paths are inferred, or select the server explicitly:
+  activate-repaired-shots spectroscopy --server mfedata01.psfc.mit.edu:8000
+  deactivate-repaired-shots spectroscopy
+
+Thin clients still need TDI evaluated on the application's EXISTING connection:
+  activate-repaired-shots spectroscopy --thin \
+    --server mfedata01.psfc.mit.edu:8000 > activate.tdi
+  deactivate-repaired-shots spectroscopy --thin \
+    --server mfedata01.psfc.mit.edu:8000 > deactivate.tdi
+
+The shell functions emit the expressions, not a change to a different process.
+Evaluate activate.tdi on the application's connection before opening trees,
+and deactivate.tdi on that same connection after closing them. Generation
+checks connection environment isolation as before. Native MDSplus libraries,
+matching headers and a compiler are needed only for this thin-mode probe;
+the expressions can be generated on mfedata01 and copied to a thin-only client.
+
+Shell sessions started with --noprofile/--norc or Zsh global startup disabled
+must explicitly load the functions. POSIX sh, csh/tcsh and fish are not targets
+for these Bash/Zsh function definitions.
+
+Startup reference:
+  https://www.gnu.org/software/bash/manual/bash.pdf
+  https://zsh.sourceforge.io/Doc/Release/Files.html

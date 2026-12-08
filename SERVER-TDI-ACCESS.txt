@@ -1,0 +1,105 @@
+Server-side TDI activation for repaired shots
+
+Files:
+  activate_repaired_shots.fun
+  deactivate_repaired_shots.fun
+
+Names use underscores because a hyphen is subtraction in a normal TDI call.
+Install both files on MFEDATA01 in /usr/local/cmod/tdi (mode 0644), using the
+account that maintains that shared directory. After copying the files to /tmp:
+
+  install -m 0644 /tmp/activate_repaired_shots.fun \
+    /tmp/deactivate_repaired_shots.fun /usr/local/cmod/tdi/
+
+The server's MDS_PATH must include /usr/local/cmod/tdi. These are .fun files,
+not executables. No client-side file, Python helper, SQL access, copying, LLM,
+repair generation, or changes to the original archive are involved.
+
+Calls, evaluated through the application's EXISTING connection:
+  activate_repaired_shots("spectroscopy")
+  deactivate_repaired_shots("spectroscopy")
+
+Omitting the argument, or using an empty string, selects default_tree_path:
+  activate_repaired_shots()
+  deactivate_repaired_shots()
+
+Explicit <tree>_path settings retain their normal precedence over
+default_tree_path. Use the same tree argument when deactivating. The functions
+prepend /cmod/trees/archives/repaired-shots, retain the original search list,
+and restore unset, empty, and nonempty values correctly. With trees open, they
+change the path and return a warning: existing trees retain their current files
+until closed. Close and reopen affected trees to apply a changed path. The
+functions never close trees automatically. They preserve a path changed by the
+user. Repeat activation is harmless. The returned string identifies the view and points
+to the per-shot DATA_REPAIR logbook caveats. Print or otherwise display it.
+
+Open-tree warnings are also written explicitly with write(*). Through an MDSplus
+Connection, that output belongs to the server console/log; clients should still
+print the returned string to show the warning in their own session.
+
+Keep the Connection object separate from the returned message. For example:
+  print(c.get('activate_repaired_shots("spectroscopy")').data())
+  c.openTree("cmod", 1000620013)
+
+Do not assign the result back to c: c = c.get(...) replaces the Connection
+with an MDSplus string. Store it as receipt = c.get(...) if needed. If c was
+overwritten, create a new Connection. After installing updated .fun files,
+start a fresh connection so its process loads the new function definitions.
+
+SERVER TEST BEFORE PUBLISHING USER DIRECTIONS
+
+getenv/setenv affect the server process environment. Port 8000 must give each
+connection an isolated process environment. A threaded service sharing its
+environment is unsuitable. Installing these files alone cannot establish that
+property; verify it with two independent connections before using the helpers.
+
+Example with Python MDSplus installed. This exercises the real server and
+requires the repaired 1000616005 triplet to have been published beforehand:
+
+  from MDSplus import Connection
+  a = Connection("mfedata01.psfc.mit.edu:8000")
+  b = Connection("mfedata01.psfc.mit.edu:8000")
+  def paths(c):
+      return tuple(c.get('getenv("%s")' % key).data()
+                   for key in ("spectroscopy_path", "default_tree_path"))
+  before_a, before_b = paths(a), paths(b)
+  active = False
+  try:
+      print("MDS_PATH:", a.get('getenv("MDS_PATH")').data())
+      print(a.get('activate_repaired_shots("spectroscopy")').data())
+      active = True
+      assert paths(b) == before_b, "STOP: server environments are shared"
+      a.openTree("spectroscopy", 1000616005)
+      print(a.get(r"data(\TOP.CHROMEX.CAMAC:TIME_START)").data())
+      a.closeAllTrees()
+      print(a.get('deactivate_repaired_shots("spectroscopy")').data())
+      active = False
+      assert paths(a) == before_a
+      assert paths(b) == before_b
+  finally:
+      a.closeAllTrees()
+      if active:
+          a.get('deactivate_repaired_shots("spectroscopy")')
+      a.disconnect()
+      b.disconnect()
+
+The proposed TIME_START is -0.11819694936275482 s. Also test no-argument
+activation on a fresh connection with spectroscopy_path unset; then test
+deactivation and a reconnect. A reconnect must start without the opt-in view.
+If the two-connection check fails, restore A immediately, stop using the helpers
+on that endpoint, and configure isolated worker processes before proceeding.
+
+DEVELOPMENT VERIFICATION
+
+native_tdi_access_trial.py loads the actual .fun files using native TDI. It
+checks all prior path states, safe handling of quotes in paths, invalid tree
+arguments, repeat activation, changed-path guards, independent default/tree
+state and empty-string arguments. Its isolated MDSip trial substitutes a /tmp
+fixture directory only in its private copy of activate_repaired_shots.fun.
+It checks native record reads, two-connection isolation, open-tree warnings,
+unchanged existing trees, close/reopen behavior, deactivation, reconnect reset,
+the real Python Connection.get/openTree sequence, and unchanged fixture files.
+This is not a test of MFEDATA01's port 8000 configuration.
+
+MDSplus documents server function lookup using MDS_PATH and .fun files:
+  https://mdsplus.readthedocs.io/en/latest/environment-variables.html

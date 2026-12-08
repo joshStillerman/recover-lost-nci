@@ -1,0 +1,132 @@
+Draft update for TKD0628167 — [Help] Missing Spectroscopy Data
+
+Before posting: install the latest server-side TDI helpers, confirm which
+repaired shots are published, and update the recovery status below accordingly.
+Do not describe all 33 reported shots as restored without checking the list.
+
+DESCRIPTION
+
+Spectroscopy data for the 33 reported shots cannot be accessed. Users see
+%TREE-E-FOPENR, Error opening file read-only, and the spectroscopy tree appears
+turned off or empty. The problem occurs across machines and accounts.
+
+Investigation identified missing MDSplus .characteristics files while the
+corresponding tree and data files survive. The cause remains unconfirmed;
+an interrupted datafile clean operation is one possible explanation.
+
+RESOLUTION / PROGRESS
+
+A reconstruction tool has been developed and tested. It recovers record
+locations from surviving datafile headers and chains, including compressed
+records. Small values held only in the missing characteristics are assessed
+using neighboring intact shots, surviving target data, and relevant logbook
+notes. Inferred values and ambiguous record selections are documented.
+
+The scanner was checked against intact shot 1000616004 with its characteristics
+withheld. The proposed reconstruction for 1000616005 passed native MDSplus
+reads of all 3,837 populated records, including 1,077 arrays and 445 decompressions.
+
+Server access has also been demonstrated from a workstation using an MDSplus
+Connection to MFEDATA01: after activation and reopening the cmod tree for shot
+1000620013, the signal .SPECTROSCOPY.VUV.VIS_SIGNALS.MCP_VIS_SIG1 was readable.
+
+Published repairs are kept separately in:
+  /cmod/trees/archives/repaired-shots/
+
+The original archive remains unchanged. Users explicitly enable access to
+reconstructed shots. Each published repair includes a DATA_REPAIR logbook entry
+and .repair.json / .repair-logbook.txt files describing its caveats.
+
+Successful reading does not establish that every reconstructed setting matches
+its original value. Please review the shot's repair notes before relying on
+those settings. Recovery of the remaining reported shots must be verified.
+
+DIRECTIONS FOR THE USER
+
+If you logged on to MFEDATA01
+
+In the terminal from which you will start your analysis program, run:
+  source /usr/local/cmod/bin/activate-repaired-shots.sh spectroscopy
+
+Then start or rerun your program.
+
+If you are on a workstation and have NOT used an MDSplus Connection
+
+In the terminal from which you will start your program, run:
+  source /usr/local/cmod/bin/activate-repaired-shots.sh spectroscopy \
+    --server mfedata01.psfc.mit.edu:8000
+
+Then start or rerun your program.
+
+For either of these cases, after closing your program's trees, restore the
+previous path with:
+  source /usr/local/cmod/bin/activate-repaired-shots.sh --deactivate spectroscopy
+
+If you are on a workstation and HAVE used an MDSplus Connection
+
+Call the server's TDI function through that same connection, preferably before
+opening trees. If trees are already open, activation warns and leaves them
+open; close and reopen affected trees to use the changed path. There are no
+activation files to generate or read on your workstation.
+Evaluate:
+  activate_repaired_shots("spectroscopy")
+
+After closing the trees, evaluate on that SAME connection:
+  deactivate_repaired_shots("spectroscopy")
+
+Here is a complete Python example for the tested signal. It connects, opens
+the shot, attempts the normal read, closes the trees, activates the repair view,
+reopens the shot, reads the signal, then restores the original path:
+
+  from MDSplus import Connection, MdsException
+
+  shot_number = 1000620013
+  signal_path = ".SPECTROSCOPY.VUV.VIS_SIGNALS.MCP_VIS_SIG1"
+  mds_connection = Connection("mfedata01.psfc.mit.edu:8000")
+
+  # First try the ordinary archive view; this read is expected to fail.
+  mds_connection.openTree("cmod", shot_number)
+  try:
+      mds_connection.get(signal_path)
+  except MdsException as read_error:
+      print("Read before activation failed:", read_error)
+  else:
+      print("Read already succeeds; check whether the repair view is already active.")
+
+  mds_connection.closeAllTrees()
+
+  # Change the server's default_tree_path on this SAME connection.
+  activation_message = mds_connection.get("activate_repaired_shots()")
+  print(activation_message.data())
+
+  # Reopen before reading: closing trees removed the previous tree context.
+  mds_connection.openTree("cmod", shot_number)
+  recovered_signal = mds_connection.get(signal_path)
+  print("Recovered signal:", recovered_signal)
+
+  mds_connection.closeAllTrees()
+  deactivation_message = mds_connection.get("deactivate_repaired_shots()")
+  print(deactivation_message.data())
+  mds_connection.disconnect()
+
+The example uses no tree argument, matching the successful server test. If
+spectroscopy_path is explicitly set, use activate_repaired_shots("spectroscopy")
+and deactivate_repaired_shots("spectroscopy") instead; explicit tree paths take
+precedence over default_tree_path.
+
+Keep mds_connection as the Connection object. Store returned messages separately;
+the TDI function returns an MDSplus string, not a Connection. A TreeNOT_OPEN
+error means the tree has not been reopened; it is distinct from the original
+read failure caused by missing characteristics.
+
+Deactivation also permits open trees and warns that they retain their current
+files until closed. It restores the path used for future opens; it never closes
+trees automatically.
+
+Display the returned message so the reconstructed view is explicit. Use the
+equivalent remote-expression call in IDL, MATLAB, Java, or C. Reconnecting
+requires activation again. Omitting the tree argument selects the server's
+default_tree_path; existing explicit tree paths retain precedence.
+
+Please identify the shot and repair ID when reporting problems or results
+obtained using reconstructed metadata.

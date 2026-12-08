@@ -1,0 +1,177 @@
+Persistent repaired triplets and explicit path activation
+
+Users source /usr/local/cmod/bin/activate-repaired-shots.sh [tree], adding
+--deactivate to restore the prior path. Programs using an MDSplus Connection
+call the server-side functions described in SERVER-TDI-ACCESS.txt.
+
+Directory: /cmod/trees/archives/repaired-shots/
+All users, trees and shots share it. Triplets have normal filenames:
+  spectroscopy_1000616005.tree
+  spectroscopy_1000616005.datafile
+  spectroscopy_1000616005.characteristics
+Per-shot .repair.json and .repair-logbook.txt files hold provenance and caveats.
+The ORIGINAL archive receives no files, scripts, locks or sidecars.
+
+Repairs are prepared in advance. Activation only prepends this persistent
+directory. It copies nothing, creates no /tmp data directory, contacts no SQL
+server and runs no LLM.
+
+UPDATE AND INSTALL
+
+On the Mac:
+  scp "/Users/jas/Documents/ChatGPT/recover lost data/dist/nci-repair-linux.tar.gz" \
+      "/Users/jas/Documents/ChatGPT/recover lost data/dist/nci-repair-linux.tar.gz.sha256" \
+      jas@mfedata01.psfc.mit.edu:/tmp/
+
+On mfedata01:
+  cd /tmp
+  sha256sum -c nci-repair-linux.tar.gz.sha256
+  tar -xzf nci-repair-linux.tar.gz
+  sh /tmp/nci-repair-linux/install.sh --update
+
+Using the account allowed to install in /usr/local/cmod:
+  sh /tmp/nci-repair-linux/install-shared-access.sh /usr/local/cmod
+
+This installs executable activate-repaired-shots.sh in /usr/local/cmod/bin
+and access-only helpers in /usr/local/cmod/lib/nci-repair-access/. Helpers
+contain no SQL credentials, SQL client or model. Configuration, rules,
+credentials, the venv and prior results are preserved by the updater.
+
+IMPORT THE EXISTING 005 CANDIDATE
+
+In a fresh SSH login (without the old /tmp view active):
+  "$HOME/.local/lib/nci-repair/nci-repair" spectroscopy 1000616005 \
+    --config /tmp/nci-repair-a100.json --no-llm
+
+A committed old .characteristics.repair candidate is verified and imported,
+with tree/datafile copies, into repaired-shots without a new LLM request.
+Its saved DBKEY/GUID identifies the old logbook entry under its original topic.
+That entry is voided and a new DATA_REPAIR entry posts current access instructions
+in the same SQL transaction. Import now requires SQL access. Old archive sidecars
+remain untouched. If there is no old published candidate, the command reconstructs
+normally. Repeating a completed publication reuses its triplet and new receipt.
+
+The maintainer must be able to create/write repaired-shots. In-progress
+triplets stay in private pending space there; public names are exposed only
+after the logbook receipt commits, with .tree last. Conflicting files are
+never overwritten. Retry uses the same GUID. Intact source shots, missing
+tree/datafile and failed native validation are refused.
+
+--dry-run still writes only a temporary proposal/draft, with no persistent
+triplet, original archive writes, SQL inserts/voids or activation.
+
+TO REBUILD PREVIOUSLY REPAIRED SHOTS
+
+The latest full bundle includes rerun-spectroscopy-repairs.sh. Run it on
+MFEDATA01 with the existing A100 tunnel active:
+  bash /tmp/nci-repair-linux/rerun-spectroscopy-repairs.sh
+
+It enumerates spectroscopy_*.tree in /cmod/trees/archives/repaired-shots only,
+checks original tree/datafile eligibility using --check-target, deletes exactly
+the repaired triplet plus .repair.json and .repair-logbook.txt, then runs
+nci-repair --fresh with qwen3:32b and /tmp/nci-repair-a100.json. The five files
+are not removed until the original passes eligibility. The loop continues
+after per-shot failures, saving stdout/stderr to a separate file for each shot.
+Each run prints and saves a final success/failure summary. The private run
+directory is under ~/.local/state/nci-repair/reruns/run-* and contains:
+  spectroscopy_<shot>.log — combined output and final status for that shot
+  results.tsv — shot, status, failure phase, exit code and log path
+  successes.txt / failures.txt — plain shot lists
+  shots.txt — the initial input list, saved before any deletion
+  summary.txt — the final counts and successful/failed shot lists
+
+Set NCI_REPAIR_RERUN_LOG_ROOT to choose a different parent directory. Logs are
+owner-only. Failure in endpoint checks or original-shot eligibility preserves
+the existing repaired files for that shot. Deletion/repair failures are recorded
+and the next shot is attempted. Overall exit status is 1 if any shot failed,
+otherwise 0. Global prerequisite failures still stop before any deletion.
+--fresh bypasses both prepared-candidate reuse and old legacy
+.characteristics.repair candidates; original archive files are never deleted.
+The new publication uses the normal void-and-replace logbook transaction.
+
+LOCAL AND DISTRIBUTED ACCESS
+
+One executable script serves all users, trees and shots. No shot argument:
+  source /usr/local/cmod/bin/activate-repaired-shots.sh spectroscopy
+  source /usr/local/cmod/bin/activate-repaired-shots.sh --deactivate spectroscopy
+
+No tree argument selects default_tree_path:
+  source /usr/local/cmod/bin/activate-repaired-shots.sh
+  source /usr/local/cmod/bin/activate-repaired-shots.sh --deactivate
+
+Existing explicit <tree>_path values retain their normal precedence over
+default_tree_path. The previous effective path is retained as fallback;
+deactivation restores exact unset/empty/set state.
+
+Distributed host:: paths are inferred from the existing path. To select the
+server explicitly:
+  source /usr/local/cmod/bin/activate-repaired-shots.sh spectroscopy \
+    --server mfedata01.psfc.mit.edu:8000
+
+The prefix is:
+  mfedata01.psfc.mit.edu:8000::/cmod/trees/archives/repaired-shots
+
+--local forces a local prefix if needed. There is no SCP, per-user shot
+directory or copying during activation. Source the script in the shell that
+will start your program; close/reopen cached trees or rerun the program.
+Direct execution without --thin stops with a source instruction. It never
+falls through failed return guards or prints false deactivation success.
+
+ACCESS THROUGH AN MDSPLUS CONNECTION
+
+Install activate_repaired_shots.fun and deactivate_repaired_shots.fun in
+/usr/local/cmod/tdi on MFEDATA01, included in the server's MDS_PATH. They use
+underscores because hyphens are subtraction in TDI expressions. Instructions
+and a two-connection server test are in SERVER-TDI-ACCESS.txt.
+
+The user evaluates these expressions through the program's SAME connection:
+  activate_repaired_shots("spectroscopy")
+  deactivate_repaired_shots("spectroscopy")
+
+Call activation before opening trees and deactivation after closing them.
+For an existing Python MDSplus Connection conn:
+  print(conn.get('activate_repaired_shots("spectroscopy")').data())
+  # Open/read and close trees using this same conn.
+  print(conn.get('deactivate_repaired_shots("spectroscopy")').data())
+
+The optional argument is the tree name, not a shot. No argument selects the
+SERVER'S default_tree_path; explicit tree paths retain normal precedence.
+IDL/MATLAB/Java/C use their corresponding remote expression call. Reconnect
+requires activation again. No client-side .tdi files are generated or read.
+
+The functions use TDI getenv/setenv, save the previous unset/empty/set state,
+warn if trees are open, and preserve settings changed by the user. Existing
+trees retain their files until closed; close/reopen them to use the new path.
+Neither function closes trees automatically. Keep the Python Connection object
+separate from the returned MDSplus string; never assign conn = conn.get(...).
+They do no spawn, file copy, SQL or LLM access. A separate CLI cannot activate
+an existing application connection.
+
+The service must isolate process environments between connections. Installing
+.fun files cannot prove this; verify port 8000 using two simultaneous connections
+before enabling use. If it shares environments, configure isolated workers or
+use the existing loopback repair endpoint and SSH-forwarding route. The legacy
+--thin expression generator remains available for compatibility, but user
+directions now use the installed server-side functions.
+
+PASSWORD AND NEW PUBLICATION
+
+~/.logbookpw is preferred before the old JSON credential file or prompt.
+One plaintext password line is read, ignoring a trailing newline. Read-only
+modes 400/444 are accepted. The file is never modified, printed or copied.
+NCI_LOGBOOK_PASSWORD remains an explicit override. SQL uses red.psfc.mit.edu,
+database logbook. Activation never reads this password.
+
+New repairs can still use the existing A100 service/tunnel/config:
+  "$HOME/.local/lib/nci-repair/nci-repair" spectroscopy 1000616005 \
+    --config /tmp/nci-repair-a100.json --model qwen3:32b \
+    --node-rules /tmp/node-rules.spectroscopy.json
+
+New publication ensures DATA_REPAIR in TOPICS, voids prior repair entries for
+the shot and inserts the new ENTRIES row in one transaction. Generated repair
+headings and the saved legacy receipt find older topics. Only VOIDED changes
+on prior entries; their text is retained. Unrelated notes and identifiable other
+trees are preserved. Failed publication rolls back the voids and insert together.
+Native readability
+does not establish the historical accuracy of inferred metadata; review
+each shot's caveats in repaired-shots.
